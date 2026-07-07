@@ -1,114 +1,165 @@
-# Live Editor with React, Quill, and Socket.IO
+# SyncDocs 🚀
 
-This project is a collaborative text editor built using React, Quill, and Socket.IO. It allows multiple users to simultaneously edit a document in real-time, with changes instantly reflected across all connected clients. The frontend is developed using Vite with React, providing a fast and efficient development environment.
+SyncDocs is a real-time collaborative document editing platform that allows multiple users to edit and synchronize documents instantly. It provides a seamless collaborative editing experience using real-time communication between clients and the server.
 
-## Demo
+The project follows a modern full-stack architecture with a React frontend, Node.js backend, and Socket.IO-powered real-time synchronization.
 
-#### Spinning up containers
+---
 
-<image src="https://raw.githubusercontent.com/nimish-kumar/live-editor/master/demo/images/spinning-up-containers.gif" width="667" height="223" />
+## ✨ Features
 
-#### Testing on local
-They share the same URL, but modifications occur exclusively on one of them.
+- 🔄 **Real-Time Collaborative Editing**
+  - Multiple users can edit the same document simultaneously.
+  - Changes are synchronized instantly across all connected clients.
 
-<image src="https://raw.githubusercontent.com/nimish-kumar/live-editor/master/demo/images/live-editor-run.gif" width="950" height="450" />
+- 📝 **Rich Text Editing**
+  - Provides an interactive document editing experience using Quill Editor.
 
-#### Cleanup
+- ⚡ **Real-Time Communication**
+  - Socket.IO enables low-latency bidirectional communication between users and the server.
 
-<image src="https://raw.githubusercontent.com/nimish-kumar/live-editor/master/demo/images/destroying-containers.gif" width="667" height="223" />
+- 🐳 **Dockerized Application**
+  - Frontend and backend services are containerized for consistent development and deployment.
 
-## Table of Contents
+- 🏗️ **Modular Full-Stack Architecture**
+  - Separate client and server applications for better scalability and maintainability.
 
-- [Live Editor with React, Quill, and Socket.IO](#live-editor-with-react-quill-and-socketio)
-  - [Demo](#demo)
-      - [Spinning up containers](#spinning-up-containers)
-      - [Testing on local](#testing-on-local)
-      - [Cleanup](#cleanup)
-  - [Table of Contents](#table-of-contents)
-  - [Features](#features)
-  - [Getting Started](#getting-started)
-    - [Prerequisites](#prerequisites)
-    - [Usage Guidelines](#usage-guidelines)
-  - [Contributing](#contributing)
-    - [Prerequisites](#prerequisites-1)
-    - [Environment Variables](#environment-variables)
-    - [Running development server](#running-development-server)
+---
 
-## Features
-- **Real-time Collaboration**: Multiple users can collaborate and edit the same document in real-time.
-- **Rich Text Editing**: The Quill editor allows for easy and intuitive rich text editing.
-- **Efficient Development**: The frontend is built with Vite and React, providing a fast and efficient development environment.
-- **Socket.IO Integration**: Socket.IO is used for handling real-time communication between clients.
+# 🏗️ System Architecture
 
-## Getting Started
+             User
+              |
+              |
+        React Client
+              |
+              |
+         Socket.IO
+              |
+              |
+        Node.js Server
 
-### Prerequisites
 
-Make sure you have the following installed:
+SyncDocs follows a client-server architecture:
 
-- Node.js (v20.9.0+): [Download and install Node.js](https://nodejs.org/) [ONLY FOR DEVELOPMENT]
-- Docker: [Download and install Docker](https://docs.docker.com/get-docker/)
-- Docker Compose: [Download and install Docker Compose](https://docs.docker.com/compose/install/)
+1. Users interact with the React-based frontend.
+2. User actions are transmitted through Socket.IO in real time.
+3. The Node.js server manages communication between connected clients.
+4. Docker containers provide an isolated and consistent development environment.
 
-### Usage Guidelines
-1. Clone the repository:
+---
 
-   ```bash
-   git clone https://github.com/nimish-kumar/live-editor
-   ```
-2. To start the containers, ensure you are at the project's root directory and execute the following command:
-    ```bash
-    docker compose -f docker-compose.dev.yaml up
-    ```
-    You can append `-d` flag to run the containers in `detached mode`.
-     ```bash
-    docker compose -f docker-compose.dev.yaml up -d
-    ```
+# 🛠️ Tech Stack
 
-3. Once you see serving message, follow the link to get started.
-4. To halt the containers, terminate the process in the terminal using `Ctrl+C`. To remove the containers, ensure you are at the project's root directory and execute the following command:
-    ```bash
-    docker compose -f docker-compose.dev.yaml down
-    ```
-5. Ensure you clear all Docker images and rebuild them, along with the containers, in case there are code changes. To remove existing images, use the following commands:
-    ```bash
-    docker image remove live-editor-client
-    docker image remove live-editor-server
-    ```
+## Frontend
 
-## Contributing
+- React.js
+- Vite
+- Quill Editor
 
-We welcome contributions to enhance and improve this project! Follow the steps below to get started:
+## Backend
 
-### Prerequisites
+- Node.js
+- Express.js
+- Socket.IO
 
-Make sure you have the following installed:
+## Development & Deployment
 
-- [Node.js](https://nodejs.org/)
-- [pnpm](https://pnpm.io/)
+- Docker
+- Docker Compose
 
-### Environment Variables
-Create a .env file in root directory and add the following variables:
+---
 
-```.env
+# 📂 Project Structure
+SyncDocs/
+│
+├── client/ # React frontend application
+│
+├── server/ # Node.js backend server
+│
+├── demo/ # Project demonstration assets
+│
+├── Dockerfile.client # Frontend Docker configuration
+│
+├── Dockerfile.server # Backend Docker configuration
+│
+├── docker-compose.dev.yaml # Docker compose configuration
+│
+└── README.md
+
+
+---
+
+# ⚙️ Getting Started
+
+## Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- Docker
+- Docker Compose
+- pnpm
+
+---
+
+## Clone Repository
+
+```bash
+git clone https://github.com/DhartiJoshi/SyncDocs.git
+
+cd SyncDocs
+
+🐳 Running with Docker
+
+Start the application:
+
+docker compose -f docker-compose.dev.yaml up
+
+To run containers in detached mode:
+
+docker compose -f docker-compose.dev.yaml up -d
+
+🛑 Stopping the Application
+
+To stop running containers:
+
+docker compose -f docker-compose.dev.yaml down
+
+🔧 Development Setup
+
+Install dependencies inside both client and server directories:
+
+pnpm install
+
+Run the development servers:
+
+pnpm run dev
+
+🔐 Environment Variables
+
+Create environment files according to your local configuration.
+
+Example:
+
 PROJ_SERVER_PORT=8001
 PROJ_CLIENT_PORT=5173
-PROJ_DEPLOYED_SERVER_URL=http://localhost:${PROJ_SERVER_PORT}
-PROJ_DB_CONNECTION_STRING=mongodb://localhost:27017/editor-db
-PROJ_DEPLOYED_FRONTEND_URL=http://localhost:${PROJ_CLIENT_PORT}
-```
+PROJ_DEPLOYED_SERVER_URL=http://localhost:8001
+PROJ_DEPLOYED_FRONTEND_URL=http://localhost:5173
 
-### Running development server
-1. Start MongoDB container:
-   ```bash
-   docker run -d -p 27017:27017 -v ~/mongodb:/data/db --name live-editor mongo:7.0.3
-   ```
-2. Switch to client/server folder. To install packages:
-    ```bash
-    pnpm install
-    ```
-3. To run server/client:
-    ```bash
-    pnpm run dev
-    ```
+🚀 Future Improvements
+User authentication and authorization
+Document storage and persistence
+Document sharing permissions
+Version history
+Cloud deployment
+End-to-end encryption
+Offline editing support
+
+👩‍💻 Author
+
+Dharti Joshi
+
+GitHub:
+https://github.com/DhartiJoshi
 
